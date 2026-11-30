@@ -106,7 +106,7 @@
 
   /* ---------- stats ---------- */
   .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #0d1011, #0a0c0d); }
-  .stats .wrap { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
   .stat { padding: 40px 14px; text-align: center; border-left: 1px solid var(--line); }
   .stat:first-child { border-left: 0; }
   .stat .n { display: block; font-weight: 900; font-size: clamp(30px, 4vw, 52px); line-height: 1.05; letter-spacing: .01em; color: #fff; font-variant-numeric: tabular-nums; }
@@ -253,10 +253,9 @@
     .proj:nth-child(even) .media { order: 0; }
     .projects { gap: 84px; }
     .skillgrid { grid-template-columns: 1fr 1fr; }
-    .stats .wrap { grid-template-columns: repeat(6, 1fr); padding: 0; }
-    .stat { grid-column: span 2; border-top: 1px solid var(--line); margin-top: -1px; }
-    .stat:nth-child(4), .stat:nth-child(5) { grid-column: span 3; }
-    .stat:nth-child(4) { border-left: 0; }
+    .stats .wrap { grid-template-columns: repeat(2, 1fr); padding: 0; }
+    .stat { border-top: 1px solid var(--line); margin-top: -1px; }
+    .stat:nth-child(odd) { border-left: 0; }
   }
   @media (max-width: 640px) {
     body { font-size: 16px; }
@@ -328,7 +327,6 @@
       <div class="stat"><span class="n"><span data-count="500000">500,000</span><i>+</i></span><span class="l">Calls handled</span></div>
       <div class="stat"><span class="n"><span data-count="100">100</span><i>+</i></span><span class="l">Live agents</span></div>
       <div class="stat"><span class="n"><span data-count="6">6</span></span><span class="l">Languages spoken by my voice agent</span></div>
-      <div class="stat"><span class="n"><span data-count="6">6</span></span><span class="l">Developers I lead</span></div>
     </div>
   </div>
 

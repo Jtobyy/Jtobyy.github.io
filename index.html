@@ -1,306 +1,686 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="" />
-        <meta name="author" content="" />
-        <title>Joseph Tobi</title>
-        <link rel="icon" type="image/x-icon" href="assets/img/kakashi4.jpg" />
-        <!-- Font Awesome icons (free version)-->
-        <script src="https://use.fontawesome.com/releases/v6.1.0/js/all.js" crossorigin="anonymous"></script>
-        <!-- Google fonts-->
-        <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet" />
-        <!-- Core theme CSS (includes Bootstrap)-->
-        <link href="css/styles.css" rel="stylesheet" />
-        <link rel="stylesheet" href="assets/font/stylesheet.css"/>
-    </head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joseph Tobi · Software Engineer</title>
+<meta name="description" content="Joseph Tobi Olorunmeyan, senior software engineer in Lagos. I build mobile apps, voice systems and the backends behind them.">
+<meta property="og:title" content="Joseph Tobi · Software Engineer">
+<meta property="og:description" content="I build mobile apps, voice systems and the backends behind them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jtobyy.github.io/">
+<meta property="og:image" content="https://jtobyy.github.io/assets/img/v2/mountains.jpg">
+<meta name="theme-color" content="#0a0c0d">
+<link rel="icon" type="image/jpeg" href="assets/img/kakashi4.jpg">
+<link rel="preload" href="assets/font/Quatro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/font/Quatro-Light.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className = 'js';</script>
+<style>
+  @font-face { font-family: 'Quatro'; src: url('assets/font/Quatro-Light.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+  @font-face { font-family: 'Quatro'; src: url('assets/font/Quatro-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: 'Quatro'; src: url('assets/font/Quatro-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+  @font-face { font-family: 'Quatro'; src: url('assets/font/Quatro-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+  @font-face { font-family: 'Quatro'; src: url('assets/font/Quatro-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+  @font-face { font-family: 'Quatro'; src: url('assets/font/Quatro-Black.woff2') format('woff2'); font-weight: 900; font-display: swap; }
 
-    <body id="page-top">
-        <!-- Navigation-->
-        <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
-            <div class="container px-4 px-lg-5">
-                <a class="navbar-brand" href="#page-top">Jtobyy</a>
-                <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-                    Menu
-                    <i class="fas fa-bars"></i>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarResponsive">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#signup">Contact</a></li>
-                    </ul>
-                </div>
+  :root {
+    --bg: #0a0c0d;
+    --panel: #111516;
+    --panel-2: #161b1c;
+    --ink: #eef2f1;
+    --muted: #9aa6a4;
+    --line: #222a2b;
+    --teal: #64a19d;
+    --teal-hi: #9fe0d8;
+    --display: 'Quatro', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 17px;
+    line-height: 1.65;
+    letter-spacing: 0.02em;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--teal-hi); text-underline-offset: 4px; }
+  ::selection { background: var(--teal); color: #fff; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- nav ---------- */
+  .nav { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .35s, border-color .35s, backdrop-filter .35s; border-bottom: 1px solid transparent; }
+  .nav.scrolled { background: rgba(10,12,13,.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { color: #fff; text-decoration: none; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; font-size: 14px; }
+  .brand .short { display: none; }
+  .nav nav { display: flex; gap: 30px; }
+  .nav nav a { color: rgba(255,255,255,.72); text-decoration: none; font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; position: relative; padding: 6px 0; }
+  .nav nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 2px; background: var(--teal); transition: right .3s; }
+  .nav nav a:hover { color: #fff; }
+  .nav nav a:hover::after { right: 0; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; max-height: 1100px; display: grid; place-items: center; text-align: center; overflow: hidden; isolation: isolate; }
+  .hero .bg { position: absolute; inset: -4%; z-index: -3; background: url('assets/img/v2/mountains.jpg') center 40% / cover no-repeat; animation: drift 40s ease-in-out infinite alternate; will-change: transform; }
+  .hero .fog { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+  .hero .fog::before, .hero .fog::after { content: ""; position: absolute; width: 140%; height: 60%; left: -20%; border-radius: 50%; filter: blur(60px); opacity: .5; }
+  .hero .fog::before { top: 22%; background: radial-gradient(closest-side, rgba(255,255,255,.34), transparent); animation: fog 26s ease-in-out infinite alternate; }
+  .hero .fog::after { top: 44%; background: radial-gradient(closest-side, rgba(100,161,157,.30), transparent); animation: fog 34s ease-in-out infinite alternate-reverse; }
+  .hero .shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,12,13,.55) 0%, rgba(10,12,13,.25) 38%, rgba(10,12,13,.82) 82%, var(--bg) 100%); }
+  @keyframes drift { from { transform: scale(1) translate3d(0,0,0); } to { transform: scale(1.12) translate3d(-1.5%, -2%, 0); } }
+  @keyframes fog { from { transform: translate3d(-9%, 0, 0); } to { transform: translate3d(9%, -6%, 0); } }
+
+  .hero-inner { padding: 110px 24px 90px; max-width: 1200px; }
+  .handle { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; color: var(--teal-hi); margin: 0 0 26px; }
+  .handle b { color: #fff; font-weight: 500; }
+  .hero h1 {
+    margin: 0;
+    font-weight: 300;
+    font-size: clamp(44px, 8.6vw, 132px);
+    line-height: 1;
+    letter-spacing: .14em;
+    margin-right: -.14em;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #fff 18%, rgba(255,255,255,.28) 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .typed { margin: 30px 0 0; font-size: clamp(20px, 2.7vw, 32px); font-weight: 500; color: rgba(255,255,255,.86); min-height: 1.7em; }
+  .typed .word { color: var(--teal-hi); }
+  .typed .caret { display: inline-block; width: 2px; height: 1.05em; background: var(--teal-hi); margin-left: 4px; vertical-align: -0.16em; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .lead { max-width: 620px; margin: 18px auto 0; color: rgba(255,255,255,.7); font-size: 17px; }
+  .cta { margin-top: 38px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 15px 28px; border-radius: 6px; text-decoration: none; text-transform: uppercase; letter-spacing: .2em; font-size: 13px; font-weight: 600; color: #fff; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.04); transition: transform .2s, background .2s, border-color .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); border-color: #fff; background: rgba(255,255,255,.1); }
+  .btn.primary { background: var(--teal); border-color: var(--teal); box-shadow: 0 10px 34px rgba(100,161,157,.38); }
+  .btn.primary:hover { background: #73b3ae; border-color: #73b3ae; box-shadow: 0 14px 44px rgba(100,161,157,.55); }
+  .scrollcue { position: absolute; left: 50%; bottom: 26px; width: 24px; height: 40px; margin-left: -12px; border: 1px solid rgba(255,255,255,.4); border-radius: 14px; }
+  .scrollcue::after { content: ""; position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; margin-left: -1.5px; border-radius: 2px; background: #fff; animation: cue 1.8s ease-in-out infinite; }
+  @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+
+  /* ---------- stats ---------- */
+  .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #0d1011, #0a0c0d); }
+  .stats .wrap { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .stat { padding: 40px 14px; text-align: center; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: 0; }
+  .stat .n { display: block; font-weight: 900; font-size: clamp(30px, 4vw, 52px); line-height: 1.05; letter-spacing: .01em; color: #fff; font-variant-numeric: tabular-nums; }
+  .stat .n i { font-style: normal; color: var(--teal); }
+  .stat .l { display: block; margin-top: 8px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+
+  /* ---------- sections ---------- */
+  section { padding: 110px 0; position: relative; }
+  .eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--teal-hi); margin: 0 0 14px; }
+  h2 { font-weight: 300; font-size: clamp(34px, 5.4vw, 68px); line-height: 1.06; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 18px; }
+  h2 b { font-weight: 700; }
+  .sub { color: var(--muted); max-width: 620px; margin: 0; }
+
+  /* ---------- projects ---------- */
+  .projects { margin-top: 70px; display: grid; gap: 110px; }
+  .proj { display: grid; grid-template-columns: 1.08fr 1fr; gap: 64px; align-items: center; }
+  .proj:nth-child(even) .media { order: 2; }
+  .media { position: relative; min-height: 480px; border-radius: 22px; background: var(--panel); border: 1px solid var(--line); overflow: hidden; display: grid; place-items: center; isolation: isolate; padding: 30px 0; }
+  .media::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 60% at 50% 55%, var(--glow, rgba(100,161,157,.28)), transparent 70%); }
+  .media::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 34px 34px; -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); }
+  .idx { font-family: var(--mono); font-size: 13px; letter-spacing: .2em; color: var(--teal-hi); }
+  .idx::after { content: ""; display: inline-block; width: 46px; height: 1px; background: var(--teal); vertical-align: middle; margin-left: 14px; }
+  .proj h3 { font-weight: 700; font-size: clamp(28px, 3.3vw, 42px); line-height: 1.12; letter-spacing: .03em; margin: 14px 0 8px; }
+  .kicker { margin: 0 0 16px; color: var(--teal-hi); font-size: 14px; letter-spacing: .08em; }
+  .proj p.desc { color: #c5cecc; margin: 0 0 20px; }
+  .tags { list-style: none; padding: 0; margin: 0 0 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: #cfd8d6; border: 1px solid var(--line); background: var(--panel-2); border-radius: 999px; padding: 4px 12px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a { text-decoration: none; text-transform: uppercase; letter-spacing: .16em; font-size: 12.5px; font-weight: 600; color: #fff; border: 1px solid rgba(255,255,255,.26); padding: 10px 18px; border-radius: 6px; transition: border-color .2s, background .2s, transform .2s; }
+  .links a:hover { border-color: var(--teal-hi); background: rgba(100,161,157,.16); transform: translateY(-2px); }
+  .links a::after { content: " \2197"; color: var(--teal-hi); }
+
+  /* app screens */
+  .phones { position: relative; width: 100%; height: 520px; }
+  .phones img { position: absolute; top: 50%; left: 50%; border-radius: 20px; box-shadow: 0 30px 70px rgba(0,0,0,.6); }
+  .phones .p1 { width: 31%; transform: translate(-124%, -46%) rotate(-8deg); animation: floatA 7s ease-in-out infinite; }
+  .phones .p3 { width: 31%; transform: translate(24%, -46%) rotate(8deg); animation: floatC 8s ease-in-out infinite; }
+  .phones .p2 { width: 37%; transform: translate(-50%, -52%); z-index: 2; animation: floatB 6s ease-in-out infinite; }
+  @keyframes floatA { 50% { transform: translate(-124%, -49%) rotate(-6deg); } }
+  @keyframes floatB { 50% { transform: translate(-50%, -55%); } }
+  @keyframes floatC { 50% { transform: translate(24%, -43%) rotate(6deg); } }
+
+  /* code window */
+  .window { width: min(88%, 520px); border-radius: 14px; background: #0c0f10; border: 1px solid #2a3334; box-shadow: 0 30px 80px rgba(0,0,0,.55); overflow: hidden; text-align: left; }
+  .window .bar { display: flex; align-items: center; gap: 7px; padding: 12px 14px; background: #151a1b; border-bottom: 1px solid #222a2b; }
+  .window .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a4446; }
+  .window .bar i:nth-child(1) { background: #ff5f57; } .window .bar i:nth-child(2) { background: #febc2e; } .window .bar i:nth-child(3) { background: #28c840; }
+  .window .bar span { margin-left: 8px; font-family: var(--mono); font-size: 11.5px; color: #7f8b8a; letter-spacing: .04em; }
+  .window pre { margin: 0; padding: 18px 18px 20px; font-family: var(--mono); font-size: 12.5px; line-height: 1.75; letter-spacing: 0; color: #d7dfdd; white-space: pre-wrap; word-break: break-word; }
+  .window .term { border-bottom: 1px solid #222a2b; color: #9fe0d8; }
+  .c-k { color: #c792ea; } .c-s { color: #c3e88d; } .c-f { color: #82aaff; } .c-t { color: #f78c6c; } .c-m { color: #5f6d6c; }
+
+  /* agents board */
+  .board, .voice, .window, .browser, .pipe { min-width: 0; }
+  .board { width: min(86%, 440px); text-align: center; }
+  .dots { display: grid; grid-template-columns: repeat(12, 1fr); gap: 9px; }
+  .dots i { aspect-ratio: 1; border-radius: 50%; background: #1f2829; }
+  .dots i.on { animation: live var(--d, 4s) ease-in-out var(--w, 0s) infinite; }
+  @keyframes live { 0%, 100% { background: #1f2829; box-shadow: none; } 35%, 65% { background: var(--teal-hi); box-shadow: 0 0 14px rgba(159,224,216,.75); } }
+  .path { margin: 28px 0 0; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: #a9b5b3; line-height: 2; }
+  .path b { color: #fff; font-weight: 500; } .path em { font-style: normal; color: var(--teal-hi); padding: 0 2px; font-size: 15px; }
+
+  /* voice */
+  .voice { width: min(88%, 480px); text-align: center; }
+  .wave { height: 150px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+  .wave i { width: 5px; height: 100%; border-radius: 4px; background: linear-gradient(180deg, #ffd27a, #e9963c); transform: scaleY(.12); animation: talk var(--d, 1.2s) ease-in-out var(--w, 0s) infinite alternate; }
+  @keyframes talk { to { transform: scaleY(var(--h, .8)); } }
+  .langs { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .langs li { font-size: 13px; letter-spacing: .08em; padding: 6px 14px; border-radius: 999px; border: 1px solid #3a3020; color: #b9ad97; transition: all .4s; }
+  .langs li.on { background: #f0b45a; border-color: #f0b45a; color: #1b1407; font-weight: 600; box-shadow: 0 0 28px rgba(240,180,90,.5); }
+
+  /* browser frame */
+  .browser { width: 88%; border-radius: 12px; overflow: hidden; border: 1px solid #2a3334; box-shadow: 0 30px 80px rgba(0,0,0,.6); background: #151a1b; transform: perspective(1400px) rotateY(var(--ry, -7deg)) rotateX(3deg); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .media:hover .browser { transform: perspective(1400px) rotateY(0) rotateX(0); }
+  .browser .bar { display: flex; align-items: center; gap: 7px; padding: 10px 12px; }
+  .browser .bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a4446; }
+  .browser .bar span { flex: 1; margin-left: 10px; background: #0c0f10; border-radius: 6px; padding: 3px 12px; font-family: var(--mono); font-size: 11px; color: #7f8b8a; letter-spacing: .03em; }
+  .proj:nth-child(even) .browser { --ry: 7deg; }
+
+  /* pipeline */
+  .pipe { list-style: none; margin: 0; padding: 30px 0; display: grid; justify-items: center; gap: 0; width: 88%; }
+  .pipe li { position: relative; font-size: 14.5px; font-weight: 600; letter-spacing: .06em; padding: 9px 20px; border-radius: 8px; color: #fff; background: var(--c); margin-bottom: 30px; text-align: center; }
+  .pipe li:last-child { margin-bottom: 0; }
+  .pipe li:not(:last-child)::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 30px; margin-left: -1px; background: linear-gradient(180deg, var(--c), rgba(255,255,255,.15)); }
+  .pipe li:not(:last-child)::before { content: ""; position: absolute; left: 50%; top: 100%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px #fff; animation: drop 2.4s linear infinite; animation-delay: calc(var(--i) * .4s); z-index: 1; }
+  @keyframes drop { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(24px); opacity: 0; } }
+
+  .also { margin: 90px 0 0; padding: 28px 30px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); color: #c5cecc; }
+  .also strong { color: #fff; }
+
+  /* ---------- experience ---------- */
+  .band { background: linear-gradient(180deg, #0d1011, #0a0c0d); border-top: 1px solid var(--line); }
+  .timeline { margin-top: 60px; position: relative; padding-left: 34px; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(180deg, var(--teal), rgba(100,161,157,.08)); }
+  .job { position: relative; padding: 0 0 46px; display: grid; grid-template-columns: 190px 1fr; gap: 24px; }
+  .job:last-child { padding-bottom: 0; }
+  .job::before { content: ""; position: absolute; left: -34px; top: 7px; width: 13px; height: 13px; border-radius: 50%; background: var(--bg); border: 2px solid var(--teal-hi); box-shadow: 0 0 0 5px rgba(100,161,157,.14); }
+  .job .when { font-family: var(--mono); font-size: 13px; letter-spacing: .06em; color: var(--teal-hi); padding-top: 4px; }
+  .job h3 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: .03em; line-height: 1.3; }
+  .job .org { color: var(--muted); margin: 2px 0 8px; }
+  .job p { margin: 0; color: #c5cecc; max-width: 680px; }
+
+  .edu { margin-top: 76px; padding: 34px 38px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); display: flex; align-items: center; justify-content: space-between; gap: 26px; flex-wrap: wrap; position: relative; overflow: hidden; isolation: isolate; }
+  .edu::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 120% at 100% 50%, rgba(100,161,157,.22), transparent 70%); }
+  .edu .eyebrow { margin: 0 0 10px; }
+  .edu h3 { margin: 0; font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; letter-spacing: .03em; line-height: 1.25; }
+  .edu .org { margin: 4px 0 0; color: var(--muted); }
+  .grade { text-align: right; }
+  .grade .n { display: block; font-weight: 900; font-size: clamp(44px, 5.4vw, 70px); line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+  .grade .l { display: block; margin-top: 8px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--teal-hi); }
+
+  /* ---------- skills ---------- */
+  .marquee { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 20px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .marquee .track { display: flex; width: max-content; animation: slide 46s linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  .marquee span { font-weight: 300; font-size: clamp(22px, 3vw, 36px); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); padding: 0 26px; white-space: nowrap; }
+  .marquee span:nth-child(3n+1) { color: #fff; }
+  .marquee span::after { content: "\2022"; color: var(--teal); margin-left: 52px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  .skillgrid { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .skill { border: 1px solid var(--line); background: var(--panel); border-radius: 16px; padding: 24px; transition: transform .25s, border-color .25s; }
+  .skill:hover { transform: translateY(-4px); border-color: var(--teal); }
+  .skill h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--teal-hi); font-weight: 600; }
+  .skill p { margin: 0; color: #c5cecc; font-size: 15.5px; }
+
+  /* ---------- contact ---------- */
+  .contact { text-align: center; padding: 150px 0 130px; overflow: hidden; isolation: isolate; }
+  .contact .bg { position: absolute; inset: 0; z-index: -2; background: url('assets/img/v2/mountains.jpg') center 70% / cover no-repeat; transform: scaleX(-1); opacity: .5; }
+  .contact .shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--bg) 0%, rgba(10,12,13,.55) 45%, var(--bg) 100%); }
+  .contact h2 { font-size: clamp(40px, 8vw, 104px); letter-spacing: .12em; margin-right: -.12em; background: linear-gradient(180deg, #fff 20%, rgba(255,255,255,.3)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+  .contact p { color: rgba(255,255,255,.75); max-width: 520px; margin: 0 auto; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 13px; letter-spacing: .1em; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer span.h { font-family: var(--mono); }
+
+  /* ---------- reveal ---------- */
+  .js .reveal { opacity: 0; transform: translateY(34px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--rd, 0s); }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 940px) {
+    section { padding: 80px 0; }
+    .proj { grid-template-columns: 1fr; gap: 30px; }
+    .proj:nth-child(even) .media { order: 0; }
+    .projects { gap: 84px; }
+    .skillgrid { grid-template-columns: 1fr 1fr; }
+    .stats .wrap { grid-template-columns: repeat(6, 1fr); padding: 0; }
+    .stat { grid-column: span 2; border-top: 1px solid var(--line); margin-top: -1px; }
+    .stat:nth-child(4), .stat:nth-child(5) { grid-column: span 3; }
+    .stat:nth-child(4) { border-left: 0; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 20px; }
+    .brand .full { display: none; } .brand .short { display: inline; }
+    .nav nav { gap: 16px; } .nav nav a { font-size: 11px; letter-spacing: .14em; }
+    .hero h1 { font-size: 17vw; line-height: 1.06; }
+    .hero h1 span { display: block; }
+    .media { min-height: 380px; border-radius: 18px; }
+    .phones { height: 400px; }
+    .phones img { border-radius: 12px; }
+    .window pre { font-size: 11px; padding: 14px; }
+    .dots { gap: 6px; }
+    .wave { gap: 3px; height: 120px; } .wave i { width: 3px; }
+    .langs li { font-size: 12px; padding: 5px 11px; }
+    .handle { font-size: 11.5px; letter-spacing: .1em; }
+    .job { grid-template-columns: 1fr; gap: 4px; }
+    .edu { padding: 26px 24px; margin-top: 56px; } .grade { text-align: left; }
+    .skillgrid { grid-template-columns: 1fr; }
+    .btn { padding: 14px 20px; font-size: 12px; }
+    .contact { padding: 110px 0 100px; }
+    .stat { padding: 28px 8px; } .stat .l { font-size: 10.5px; letter-spacing: .12em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .reveal { opacity: 1; transform: none; }
+    .wave i { transform: scaleY(var(--h, .6)); }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="full">Joseph Tobi</span><span class="short">JT</span></a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="bg" id="heroBg"></div>
+    <div class="fog"></div>
+    <div class="shade"></div>
+    <div class="hero-inner">
+      <p class="handle"><b>Joseph Tobi Olorunmeyan</b> · a.k.a CodeX_R</p>
+      <h1><span>Joseph</span> <span>Tobi</span></h1>
+      <p class="typed">I build <span class="word" id="typed">mobile apps.</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="lead">Senior software engineer in Lagos. I lead the development team at NativeTalk, where we build the tools businesses use to talk to their customers.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn" href="https://github.com/jtobyy">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/joseph-olorunmeyan/">LinkedIn</a>
+      </div>
+    </div>
+    <a class="scrollcue" href="#work" aria-label="Scroll to my work"></a>
+  </div>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><span class="n"><span data-count="10000">10,000</span><i>+</i></span><span class="l">App downloads</span></div>
+      <div class="stat"><span class="n"><span data-count="500000">500,000</span><i>+</i></span><span class="l">Calls handled</span></div>
+      <div class="stat"><span class="n"><span data-count="100">100</span><i>+</i></span><span class="l">Live agents</span></div>
+      <div class="stat"><span class="n"><span data-count="6">6</span></span><span class="l">Languages spoken by my voice agent</span></div>
+      <div class="stat"><span class="n"><span data-count="6">6</span></span><span class="l">Developers I lead</span></div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <p class="eyebrow reveal">Selected work</p>
+      <h2 class="reveal">Things I have <b>built</b></h2>
+      <p class="sub reveal">Mobile, voice, AI and the servers behind them. Most of this runs in production today.</p>
+
+      <div class="projects">
+
+        <article class="proj">
+          <div class="media reveal" style="--glow: rgba(74,201,58,.34)">
+            <div class="phones">
+              <img class="p1" src="assets/img/v2/app-chat.jpg" width="600" height="1299" alt="NativeTalk Business App chat screen" loading="lazy">
+              <img class="p3" src="assets/img/v2/app-analytics.jpg" width="600" height="1299" alt="NativeTalk Business App analytics screen" loading="lazy">
+              <img class="p2" src="assets/img/v2/app-call.jpg" width="600" height="1299" alt="NativeTalk Business App incoming call screen" loading="lazy">
             </div>
-        </nav>
-        <!-- Masthead-->
-        <header class="masthead">
-            <div class="container px-4 px-lg-5 d-flex h-100 align-items-center justify-content-center">
-                <div class="d-flex justify-content-center w-100">
-                    <div class="text-center w-100">
-                        <h1 class="mx-auto my-0 text-uppercase">Welcome</h1>
-                        <h2 id="random-text" class="text-white-50 lh-base mx-auto mt-2 mb-5 text-block">
-                            <span class="text-white">Explore</span> <span class="text-black">My </span><span class="text-black">Digital</span> Wor<span class="text-black">ld</span><span class="text-black">.</span>
-                            
-                            <!-- <span class="text-white"></span>Hi,</span> I'm Toby <span class="text-white"></span><span class="text-white"> a.k.</span><span class="text-white"> a</span> <span class="text-white">CodeX_R</span> .
-                            A <span class="text-white">Soft</span><span>wa</span><span class="text-black">re</span> Developer <span class="text-white">with</span>  over four years of hands-<span class="text-black">on </span>experience crafting cutting-<span class="text-white"></span>ed</span>ge enterprise <span class="text-white"> websites</span> and mobile ap<span class="text-white">plications.</span> My journey in Systems Engi<span class="text-black">neering h</span>as equipped me with the <span class="text-black-50">prowess</span> to architect technical <span class="text-white">solutions </span>for the <span class="text-white"> uncharted </span><span class="text-white-50">t</span>errains of <span class="text-white">technology</span>. -->
-                        </h2>
-                        <a class="btn btn-primary" href="#about">Get Started</a>
-                    </div>
-                </div>
+          </div>
+          <div class="body reveal" style="--rd: .12s">
+            <span class="idx">01</span>
+            <h3>NativeTalk Business App</h3>
+            <p class="kicker">iOS and Android · 10,000+ downloads</p>
+            <p class="desc">Businesses use it to take calls, answer WhatsApp and live chat, and send bulk SMS from a phone. I built and lead the app, and wrote its native calling layer in Swift and Kotlin so that calls ring even when the app is closed.</p>
+            <ul class="tags"><li>React Native</li><li>Swift</li><li>Kotlin</li><li>CallKit</li><li>PushKit</li><li>FCM</li><li>SQLite</li><li>Jest</li></ul>
+            <div class="links">
+              <a href="https://apps.apple.com/app/id6753765357">App Store</a>
+              <a href="https://play.google.com/store/apps/details?id=nativetalk.app.business">Google Play</a>
             </div>
-        </header> 
+          </div>
+        </article>
 
-        <!-- About-->
-        <section class="about-section text-center " id="about">
-            <div class="container px-4 px-lg-5">
-                <div class="row gx-4 gx-lg-5 justify-content-center">
-                    <div class="col-lg-10">
-                        <p class="text-white-50">
-                            <!-- Watch closely. -->
-                            <span class="text-white">Welcome to my digital realm—</span>a place where technology meets creativity. I'm passionate about crafting innovative solutions, and this portfolio is a glimpse into my world of tech mastery.
-                            <!-- I am a software engineer with closely two years of professional experience 
-                            building enterprise-based websites and mobile applications with the use of technologies and frameworks
-                            such as React, Django, Flask, Docker, NGINX, Kotlin, Swift, MySQL etc. I have a background in Systems Engineering which also helps me in
-                            thinking up technical solutions to new problems that might arise while working.</br>
-                            My go-to language is Python as it has a deal of modules, frameworks and supports for most softwares to be developed. And I have used it to 
-                            build a couple backends using both Flask and Django; and also to write scripts that solve technical issues.
-                            I also have hands-on experience using bash and the linux CLI as well as programming skill in C. I constantly learn new skills and my skill level of this week is not always the same as that of the next. -->
-                        </p>
-                    </div>
-                </div>
-                <img class="img-fluid ipad-skills" src="assets/img/skills.png" alt="..." />
+        <article class="proj">
+          <div class="media reveal" style="--glow: rgba(130,120,255,.30)">
+            <div class="window">
+              <div class="bar"><i></i><i></i><i></i><span>CallScreen.tsx</span></div>
+              <pre class="term">$ npm install @nativetalkcommunications/react-native-call-sdk</pre>
+<pre><span class="c-k">import</span> { CallProvider, useCall } <span class="c-k">from</span>
+  <span class="c-s">'@nativetalkcommunications/react-native-call-sdk'</span>;
+
+<span class="c-k">function</span> <span class="c-f">CallScreen</span>() {
+  <span class="c-k">const</span> { registration, callStatus } = <span class="c-f">useCall</span>();
+
+  <span class="c-k">if</span> (callStatus === <span class="c-s">'IncomingReceived'</span>) {
+    <span class="c-k">return</span> &lt;<span class="c-t">IncomingCallView</span> /&gt;;
+  }
+  <span class="c-k">return</span> &lt;<span class="c-t">Dialer</span> /&gt;;
+}</pre>
             </div>
-        </section>
-
-        <!-- Projects-->
-        <section class="projects-section bg-light" id="projects">
-            <div class="row gx-0 mb-5 mb-lg-0 justify-content-center">
-                <div class="row gx-4 gx-lg-5 justify-content-center">
-                    <div class="col-lg-8 text-center">
-                      <h2 class="text-black mt-0">Featured Projects</h2>
-                      <p class="text-black-50 mb-4">
-                        Below are some of the recent full-stack, backend, and QA projects I've built using tools like Python, Node.js, Express, Paystack, Stripe, Twilio, Docker, Cypress, and Postman.
-                        For more work, feel free to explore my <a href="https://github.com/Jtobyy" target="_blank">GitHub profile</a>. Some projects are kept private due to client agreements or legal constraints.
-                      </p>
-                    </div>
-                  </div>
-
-                <div class="col-lg-6">
-                  <!-- BidFlow Screenshots -->
-                  <img class="img-fluid mb-3" src="assets/img/bidflow_terminal.png" alt="BidFlow Terminal Output" />
-                  <img class="img-fluid" src="assets/img/bidflow_postman.png" alt="BidFlow Postman API" />
-                </div>
-              
-                <div class="col-lg-6 ">
-                  <div class="bg-black text-center h-100 project">
-                    <div class="d-flex h-100">
-                      <div class="project-text w-100 my-auto text-center text-lg-left py-0">
-                        <h4 class="text-white">BidFlow</h4>
-                        <p class="mb-3 text-white-50">
-                          An AI-powered backend for tender evaluation. It verifies bid documents, checks compliance, scores proposals, and generates automated reports.
-                        </p>
-                        <ul class="text-white-50 text-start mb-3">
-                          <li>Built with Django, PostgreSQL, Google Vision, OpenAI</li>
-                          <li>Includes RESTful API endpoints for tenders, bids, and evaluation</li>
-                          <li><a href="https://github.com/Jtobyy/bidflow-backend" class="text-white">GitHub Repo</a></li>
-                          <li><em>Postman collection available on request</em></li>
-                        </ul>
-                        <!-- How It Works Flowchart -->
-                        <h6 class="text-white mt-5 mb-3">How It Works</h6>
-                        <div class="bidflow-steps d-flex flex-column align-items-center text-white-50">
-
-                        <div class="step-box bg-danger text-white">Bid Documents Uploaded</div>
-                        <div class="arrow">&#8595;</div>
-
-                        <div class="step-box bg-primary text-white">OCR & AI Analysis</div>
-                        <div class="arrow">&#8595;</div>
-
-                        <div class="step-box bg-success text-white">Compliance Verification</div>
-                        <div class="arrow">&#8595;</div>
-
-                        <div class="step-box bg-purple text-white">Scoring & Ranking</div>
-                        <div class="arrow">&#8595;</div>
-
-                        <div class="step-box bg-dark text-white">Automated Evaluation Report Generation</div>
-                        <div class="arrow">&#8595;</div>
-
-                        <div class="step-box bg-warning text-dark">Procuring Entity Review & Decision</div>
-
-                        </div>
-
-                          
-                        <hr class="d-none d-lg-block mt-4 mb-0 ms-0" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>              
-              
-              <div class="row gx-0 mb-5 mt-5 mb-lg-0 justify-content-center">
-                <div class="col-lg-6">
-                  <img class="img-fluid mb-3" src="assets/img/crm_web_message.png" alt="Subscription & Billing Plans" />
-                  <img class="img-fluid" src="assets/img/crm_postman.png" alt="API Testing - Messaging Endpoint" />
-                </div>
-              
-                <div class="col-lg-6">
-                  <div class="bg-black text-center h-100 project">
-                    <div class="d-flex h-100">
-                      <div class="project-text w-100 my-auto text-center text-lg-left">
-                        <h4 class="text-white">Omnichannel CRM Backend</h4>
-                        <p class="mb-3 text-white-50">
-                          A scalable backend system powering an Omnichannel CRM. Built features such as real-time messaging, agent-customer routing, RBAC, billing, and notification systems.
-                        </p>
-              
-                        <ul class="text-white-50 text-start mb-3">
-                          <li>Stack: Django, Django Channels, Redis, Firebase, Stripe and Paystack APIs</li>
-                          <li>REST APIs for Leads, Conversations, SLA, and Billing</li>
-                          <li>Includes RBAC, automated plan management, real-time chat, and SLA monitoring</li>
-                        </ul>
-              
-                        <h6 class="text-white mt-5">Key Features</h6>
-                        <ul class="text-white-50 text-start">
-                          <li>Omnichannel support: WhatsApp, Facebook, IG, Tiktok, Livechat, Call Center</li>
-                          <li>Role-based access (Admin, Agent, Billing)</li>
-                          <li>Subscription tiers with usage caps</li>
-                          <li>Realtime notifications + conversation updates</li>
-                          <li>Extensive API testing with Postman</li>
-                        </ul>
-              
-                        <hr class="d-none d-lg-block mt-4 mb-0 ms-0" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              <div class="row gx-0 mt-5 mb-5 mb-lg-0 justify-content-center">
-                <div class="col-lg-6 order-lg-last">
-                    <img class="img-fluid rounded" src="assets/img/cypress_test.png" alt="Cypress Test Runner" />
-                    <img class="img-fluid rounded" src="assets/img/sample_code.png" alt="Sample Code" />
-                </div>
-              
-                <div class="col-lg-6">
-                  <div class="bg-black text-center h-100 project">
-                    <div class="d-flex h-100">
-                      <div class="project-text w-100 my-auto text-center text-lg-left">
-                        <h4 class="text-white">QA Automation Suite</h4>
-                        <p class="mb-0 text-white-50">
-                          Built and maintained automated test pipelines to ensure backend and frontend reliability. Used Cypress for end-to-end testing of key user journeys across authentication, dashboards, and role-based access flows.
-                        </p>
-                        <ul class="text-white-50 text-start">
-                          <li>Tools: Cypress, JavaScript, SpecFlow, Postman</li>
-                          <li><em>Test repo available on request</em></li>
-                          <li><em>Includes login, navigation, and permission tests</em></li>
-                        </ul>
-                        <hr class="d-none d-lg-block mb-0 ms-0" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-                                                        
-        </section>
-
-        <!-- Signup-->
-        <section class="signup-section" id="signup">
-            <div class="container px-4 px-lg-5">
-                <div class="row gx-4 gx-lg-5">
-                    
-                </div>
+          </div>
+          <div class="body reveal" style="--rd: .12s">
+            <span class="idx">02</span>
+            <h3>React Native Call SDK</h3>
+            <p class="kicker">Open source · published on npm</p>
+            <p class="desc">A calling library that gives any React Native app SIP voice calls: one provider and one hook. It handles background calls, call notifications and iOS VoIP push, and comes with an Expo plugin, a test app and a documentation site.</p>
+            <ul class="tags"><li>React Native</li><li>TypeScript</li><li>Swift</li><li>Kotlin</li><li>SIP</li><li>Linphone</li></ul>
+            <div class="links">
+              <a href="https://github.com/Tech4mation/nativetalk-call-sdk">GitHub</a>
+              <a href="https://www.npmjs.com/package/@nativetalkcommunications/react-native-call-sdk">npm</a>
+              <a href="https://nativetalk-call-sdk.vercel.app/">Docs</a>
             </div>
-        </section>
-        <!-- Contact-->
-        <section class="contact-section bg-black">
-            <div class="container px-4 px-lg-5">
-                <div class="row gx-4 gx-lg-5">
-                    <div class="col-md-4 mb-3 mb-md-0">
-                        <div class="card py-4 h-100">
-                            <div class="card-body text-center">
-                                <i class="fas fa-map-marked-alt text-primary mb-2"></i>
-                                <h4 class="text-uppercase m-0">Address</h4>
-                                <hr class="my-4 mx-auto" />
-                                <div class="small text-black-50">Lekki, Lagos.</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 mb-3 mb-md-0">
-                        <div class="card py-4 h-100">
-                            <div class="card-body text-center">
-                                <i class="fas fa-envelope text-primary mb-2"></i>
-                                <h4 class="text-uppercase m-0">Email</h4>
-                                <hr class="my-4 mx-auto" />
-                                <div class="small text-black-50"><a href="mailto:olorunmeyanjoseph@gmail.com">olorunmeyanjoseph@gmail.com</a></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 mb-3 mb-md-0">
-                        <div class="card py-4 h-100">
-                            <div class="card-body text-center">
-                                <i class="fas fa-mobile-alt text-primary mb-2"></i>
-                                <h4 class="text-uppercase m-0">Phone</h4>
-                                <hr class="my-4 mx-auto" />
-                                <div class="small text-black-50">+234 816 188 3639</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="social d-flex justify-content-center">
-                    <a class="mx-2" href="https://stackoverflow.com/users/12569412/jtoby" target="_blank">
-                        <i class="fab fa-stack-overflow"></i>
-                    </a>                      
-                    <a class="mx-2" href="https://www.linkedin.com/in/joseph-olorunmeyan/" target="_blank">
-                        <i class="fab fa-linkedin"></i>
-                    </a>                      
-                    <a class="mx-2" href="https://github.com/Jtobyy" target="_blank"><i class="fab fa-github"></i></a>
-                </div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="media reveal" style="--glow: rgba(100,161,157,.30)">
+            <div class="board">
+              <div class="dots" id="dots" aria-hidden="true"></div>
+              <p class="path"><b>Caller</b> <em>&rarr;</em> <b>Carrier</b> <em>&rarr;</em> <b>FreeSWITCH</b> <em>&rarr;</em> <b>Queue</b> <em>&rarr;</em> <b>Agent in the browser</b></p>
             </div>
-        </section>
-        <!-- Footer-->
-        <footer class="footer bg-black small text-center text-white-50">
-            <div class="container px-4 px-lg-5">
-              Copyright &copy; Jtobyy <span id="copyright-years"></span>
+          </div>
+          <div class="body reveal" style="--rd: .12s">
+            <span class="idx">03</span>
+            <h3>Cloud call centre</h3>
+            <p class="kicker">100+ live agents · 500,000+ calls</p>
+            <p class="desc">I proposed and built NativeTalk's own call centre to replace a third-party provider. Agents make and take calls in the browser, with campaigns, call queues, menus and recordings. I also run it in production: database replication, backups, monitoring and incident response.</p>
+            <ul class="tags"><li>FreeSWITCH</li><li>SIP</li><li>WebRTC</li><li>NestJS</li><li>PostgreSQL</li><li>Next.js</li></ul>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="media reveal" style="--glow: rgba(240,170,70,.26)">
+            <div class="voice">
+              <div class="wave" id="wave" aria-hidden="true"></div>
+              <ul class="langs" id="langs"><li class="on">English</li><li>Yoruba</li><li>Igbo</li><li>Hausa</li><li>Pidgin</li><li>Fulfulde</li></ul>
             </div>
-          </footer>
-          
-        <!-- Bootstrap core JS-->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-        <!-- Core theme JS-->
-        <script src="js/scripts.js"></script>
-        <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *-->
-        <!-- * *                               SB Forms JS                               * *-->
-        <!-- * * Activate your form at https://startbootstrap.com/solution/contact-forms * *-->
-        <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *-->
-        <script src="https://cdn.startbootstrap.com/sb-forms-latest.js"></script>
+          </div>
+          <div class="body reveal" style="--rd: .12s">
+            <span class="idx">04</span>
+            <h3>AI voice agent</h3>
+            <p class="kicker">Live phone conversations in six languages</p>
+            <p class="desc">A voice agent that talks to callers in English, Yoruba, Igbo, Hausa, Nigerian Pidgin and Fulfulde, built for campaigns of more than 5 million calls. I cut its response time by testing speech-to-text for each language, using rules where AI was not needed, and prerecording common lines.</p>
+            <ul class="tags"><li>Speech-to-text</li><li>Text-to-speech</li><li>Self-hosted LLMs</li><li>FreeSWITCH</li><li>Python</li><li>Go</li></ul>
+          </div>
+        </article>
 
-        <!--Start of Tawk.to Script-->
+        <article class="proj">
+          <div class="media reveal" style="--glow: rgba(70,150,255,.26)">
+            <div class="browser">
+              <div class="bar"><i></i><i></i><i></i><span>Omnichannel inbox</span></div>
+              <img src="assets/img/v2/crm-inbox.jpg" width="1600" height="1177" alt="CRM inbox showing customer conversations from several channels" loading="lazy">
+            </div>
+          </div>
+          <div class="body reveal" style="--rd: .12s">
+            <span class="idx">05</span>
+            <h3>Omnichannel CRM</h3>
+            <p class="kicker">Used by banks and fintech companies</p>
+            <p class="desc">One inbox for WhatsApp, live chat, calls, SMS and email, with tickets, reports and an AI assistant. I led its development across the backend and the web app.</p>
+            <ul class="tags"><li>Django</li><li>MySQL</li><li>Redis</li><li>WebSockets</li><li>React</li><li>Next.js</li></ul>
+          </div>
+        </article>
 
-    <!--End of Tawk.to Script-->
-    <script>
-        window.watsonAssistantChatOptions = {
-          integrationID: "db670781-16fa-4668-a546-533c7cc60544", // The ID of this integration.
-          region: "au-syd", // The region your integration is hosted in.
-          serviceInstanceID: "0f8a002e-091f-45b8-9eac-b9091338c506", // The ID of your service instance.
-          onLoad: function(instance) { instance.render(); }
-        };
-        setTimeout(function(){
-          const t=document.createElement('script');
-          t.src="https://web-chat.global.assistant.watson.appdomain.cloud/versions/" + (window.watsonAssistantChatOptions.clientVersion || 'latest') + "/WatsonAssistantChatEntry.js";
-          document.head.appendChild(t);
-        });
-      </script>
+        <article class="proj">
+          <div class="media reveal" style="--glow: rgba(214,160,40,.28)">
+            <div class="browser">
+              <div class="bar"><i></i><i></i><i></i><span>layo.ng</span></div>
+              <img src="assets/img/v2/layo.jpg" width="1440" height="900" alt="Home page of L'ayo, a fashion marketplace" loading="lazy">
+            </div>
+          </div>
+          <div class="body reveal" style="--rd: .12s">
+            <span class="idx">06</span>
+            <h3>L'ayo</h3>
+            <p class="kicker">Fashion marketplace · co-founder and lead engineer</p>
+            <p class="desc">Connects customers with tailors, fabric vendors and designers, from order to delivery. I built the whole platform: customer and vendor portals, real-time order updates, Paystack payments and vendor payouts.</p>
+            <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Django</li><li>Celery</li><li>Paystack</li></ul>
+            <div class="links"><a href="https://layo.ng">Visit layo.ng</a></div>
+          </div>
+        </article>
 
-      <script>
-        document.addEventListener("DOMContentLoaded", function() {
-          var startYear = 2018;
-          var currentYear = new Date().getFullYear();
-          document.getElementById("copyright-years").textContent = 
-            (currentYear > startYear) ? (startYear + "–" + currentYear) : startYear;
-        });
-      </script>
-      
-    </body>
+        <article class="proj">
+          <div class="media reveal" style="--glow: rgba(140,80,220,.24)">
+            <ol class="pipe">
+              <li style="--c:#b85c5c; --i:0">Bid documents uploaded</li>
+              <li style="--c:#3f8f8a; --i:1">OCR and AI analysis</li>
+              <li style="--c:#3f9b6b; --i:2">Compliance check</li>
+              <li style="--c:#7a3fd1; --i:3">Scoring and ranking</li>
+              <li style="--c:#3a4446; --i:4">Evaluation report</li>
+              <li style="--c:#b8962e; --i:5">Review and decision</li>
+            </ol>
+          </div>
+          <div class="body reveal" style="--rd: .12s">
+            <span class="idx">07</span>
+            <h3>BidFlow</h3>
+            <p class="kicker">Final-year project · AI for public procurement</p>
+            <p class="desc">Automates tender creation, bid submission and document checks in line with Nigeria's Public Procurement Act. Technical proposals are scored before prices are seen, and every action is logged. Tested with real documents from the UNILAG procurement office.</p>
+            <ul class="tags"><li>Django</li><li>PostgreSQL</li><li>Next.js</li><li>OCR</li><li>Ollama</li></ul>
+            <div class="links"><a href="https://github.com/Jtobyy/bidflow-backend">GitHub</a></div>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="also reveal"><strong>Also built:</strong> <a href="https://carlyskleen.ng">Carlys Kleen</a>, a booking platform for a cleaning service, and <a href="https://payveel-web.vercel.app">Payveel</a>, a dashboard for cross-border payments.</p>
+    </div>
+  </section>
+
+  <section id="experience" class="band">
+    <div class="wrap">
+      <p class="eyebrow reveal">Experience</p>
+      <h2 class="reveal">Where I have <b>worked</b></h2>
+      <div class="timeline">
+        <div class="job reveal">
+          <div class="when">Jun 2022 to now</div>
+          <div>
+            <h3>Senior Software Engineer and Lead Developer</h3>
+            <p class="org">NativeTalk (Tech4mation Ltd), Lagos</p>
+            <p>Joined as an intern and became lead developer. Built the development team, set its coding standards and trained about 15 interns. Employee of the Year in 2023 and 2025.</p>
+          </div>
+        </div>
+        <div class="job reveal">
+          <div class="when">Jun to Dec 2024</div>
+          <div>
+            <h3>Software QA Engineer</h3>
+            <p class="org">Inlaks Computers, Lagos</p>
+            <p>Automated end-to-end tests with Cypress on a federal government project, with API testing in Postman and BDD tests in SpecFlow.</p>
+          </div>
+        </div>
+        <div class="job reveal">
+          <div class="when">Jan to Jun 2024</div>
+          <div>
+            <h3>Software Engineer</h3>
+            <p class="org">Kweekatel Consults</p>
+            <p>Built React Native libraries and Vue.js interfaces for an AI CRM platform.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu reveal">
+        <div>
+          <p class="eyebrow">Education</p>
+          <h3>B.Sc. Systems Engineering</h3>
+          <p class="org">University of Lagos · 2018 to 2025</p>
+        </div>
+        <div class="grade"><span class="n">4.53</span><span class="l">out of 5.00 · First Class Honours</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" style="padding-bottom: 60px">
+    <div class="wrap">
+      <p class="eyebrow reveal">Skills</p>
+      <h2 class="reveal">What I <b>work with</b></h2>
+    </div>
+    <div class="marquee" aria-hidden="true" style="margin-top: 44px">
+      <div class="track" id="track">
+        <span>React Native</span><span>Swift</span><span>Kotlin</span><span>TypeScript</span><span>Django</span><span>NestJS</span><span>FreeSWITCH</span><span>WebRTC</span><span>PostgreSQL</span><span>Next.js</span><span>Go</span><span>Redis</span>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="skillgrid">
+        <div class="skill reveal"><h3>Mobile</h3><p>React Native, Swift, Kotlin, CallKit, PushKit, APNs, FCM, Xcode, Gradle</p></div>
+        <div class="skill reveal" style="--rd:.08s"><h3>Web</h3><p>TypeScript, React, Next.js, Tailwind CSS, Vue.js</p></div>
+        <div class="skill reveal" style="--rd:.16s"><h3>Backend</h3><p>Python, Django, Node.js, NestJS, Go, PostgreSQL, MySQL, Redis, WebSockets</p></div>
+        <div class="skill reveal"><h3>Voice</h3><p>FreeSWITCH, SIP, WebRTC, Linphone, Kamailio, Asterisk</p></div>
+        <div class="skill reveal" style="--rd:.08s"><h3>AI</h3><p>Speech-to-text and text-to-speech pipelines, self-hosted LLMs (Ollama), Faster-Whisper, OCR</p></div>
+        <div class="skill reveal" style="--rd:.16s"><h3>Testing and operations</h3><p>Jest, Cypress, Postman, GitHub Actions, Docker, Linux, Sentry, Zabbix, Crashlytics</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="bg"></div>
+    <div class="shade"></div>
+    <div class="wrap">
+      <p class="eyebrow reveal">Contact</p>
+      <h2 class="reveal">Let's talk</h2>
+      <p class="reveal">I'm based in Lagos, Nigeria. The best way to reach me is by email.</p>
+      <div class="cta reveal">
+        <a class="btn primary" href="mailto:olorunmeyanjoseph@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/joseph-olorunmeyan/">LinkedIn</a>
+        <a class="btn" href="https://github.com/jtobyy">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Joseph Tobi Olorunmeyan</span>
+    <span class="h">CodeX_R</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // nav background after scrolling
+  var nav = document.getElementById('nav');
+  var heroBg = document.getElementById('heroBg');
+  function onScroll() {
+    var y = window.scrollY || 0;
+    nav.classList.toggle('scrolled', y > 30);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // typed words in the hero
+  var words = ['mobile apps.', 'voice systems.', 'AI voice agents.', 'the backends behind them.'];
+  var el = document.getElementById('typed');
+  if (!reduce && el) {
+    var w = 0, i = words[0].length, del = true;
+    (function tick() {
+      var word = words[w], wait;
+      if (del) {
+        i--; wait = 34;
+        if (i === 0) { del = false; w = (w + 1) % words.length; wait = 320; }
+      } else {
+        i++; wait = 62;
+        if (i === words[w].length) { del = true; wait = 1900; }
+      }
+      el.textContent = words[w].slice(0, i);
+      setTimeout(tick, wait);
+    })();
+  }
+
+  // live agents board: each dot is an agent
+  var dots = document.getElementById('dots');
+  if (dots) {
+    var html = '';
+    for (var d = 0; d < 108; d++) {
+      var on = Math.random() < 0.62;
+      html += '<i' + (on ? ' class="on" style="--d:' + (3 + Math.random() * 5).toFixed(2) + 's;--w:-' + (Math.random() * 8).toFixed(2) + 's"' : '') + '></i>';
+    }
+    dots.innerHTML = html;
+  }
+
+  // voice waveform
+  var wave = document.getElementById('wave');
+  if (wave) {
+    var bars = '';
+    for (var b = 0; b < 44; b++) {
+      var mid = 1 - Math.abs(b - 21.5) / 26;
+      var h = (0.25 + Math.random() * 0.75) * mid;
+      bars += '<i style="--h:' + h.toFixed(2) + ';--d:' + (0.5 + Math.random() * 0.9).toFixed(2) + 's;--w:-' + (Math.random() * 1.4).toFixed(2) + 's"></i>';
+    }
+    wave.innerHTML = bars;
+  }
+
+  // the voice agent switches language
+  var langs = document.querySelectorAll('#langs li');
+  if (langs.length && !reduce) {
+    var cur = 0;
+    setInterval(function () {
+      langs[cur].classList.remove('on');
+      cur = (cur + 1) % langs.length;
+      langs[cur].classList.add('on');
+    }, 1700);
+  }
+
+  // marquee needs its content twice to loop without a gap
+  var track = document.getElementById('track');
+  if (track) track.innerHTML += track.innerHTML;
+
+  // count up the numbers
+  function countUp(node) {
+    var to = parseInt(node.getAttribute('data-count'), 10);
+    if (reduce || !to) return;
+    var start = null, dur = 1500;
+    function step(t) {
+      if (start === null) start = t;
+      var p = Math.min(1, (t - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      node.textContent = Math.round(to * eased).toLocaleString('en-US');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    node.textContent = '0';
+    requestAnimationFrame(step);
+  }
+
+  // reveal on scroll
+  var items = document.querySelectorAll('.reveal');
+  var counters = document.querySelectorAll('[data-count]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(function (n) { io.observe(n); });
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { countUp(e.target); co.unobserve(e.target); }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (n) { co.observe(n); });
+  } else {
+    items.forEach(function (n) { n.classList.add('in'); });
+  }
+})();
+</script>
+
+</body>
 </html>

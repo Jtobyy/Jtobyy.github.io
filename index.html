@@ -238,9 +238,25 @@
   .contact .shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--bg) 0%, rgba(10,12,13,.55) 45%, var(--bg) 100%); }
   .contact h2 { font-size: clamp(40px, 8vw, 104px); letter-spacing: .12em; margin-right: -.12em; background: linear-gradient(180deg, #fff 20%, rgba(255,255,255,.3)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
   .contact p { color: rgba(255,255,255,.75); max-width: 520px; margin: 0 auto; }
-  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 13px; letter-spacing: .1em; }
+  /* music button: off until the visitor asks for it */
+  .sound { position: fixed; right: 22px; bottom: 22px; z-index: 60; display: none; align-items: center; gap: 10px; padding: 11px 17px 11px 14px; border: 1px solid #2c3637; border-radius: 999px; background: rgba(10,12,13,.74); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: rgba(255,255,255,.8); font: inherit; font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; line-height: 1; cursor: pointer; transition: border-color .3s, color .3s, background .3s; }
+  .js .sound { display: inline-flex; }
+  .sound:hover, .sound[aria-pressed="true"] { border-color: var(--teal); color: #fff; }
+  .sound:focus-visible { outline: 2px solid var(--teal-hi); outline-offset: 3px; }
+  .sound .eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; }
+  .sound .eq i { width: 3px; height: 14px; border-radius: 2px; background: currentColor; opacity: .6; transform: scaleY(.3); transform-origin: bottom; }
+  .sound .eq i:nth-child(2) { transform: scaleY(.7); } .sound .eq i:nth-child(3) { transform: scaleY(.45); } .sound .eq i:nth-child(4) { transform: scaleY(.9); }
+  .sound[aria-pressed="true"] .eq i { background: var(--teal-hi); opacity: 1; transform: scaleY(.8); animation: eq 1.05s ease-in-out infinite; }
+  .sound[aria-pressed="true"] .eq i:nth-child(2) { animation-delay: -.4s; }
+  .sound[aria-pressed="true"] .eq i:nth-child(3) { animation-delay: -.75s; }
+  .sound[aria-pressed="true"] .eq i:nth-child(4) { animation-delay: -.2s; }
+  @keyframes eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 92px; color: var(--muted); font-size: 13px; letter-spacing: .1em; }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   footer span.h { font-family: var(--mono); }
+  footer .credit { flex-basis: 100%; font-size: 11.5px; letter-spacing: .06em; opacity: .75; }
+  footer .credit a { color: inherit; }
 
   /* ---------- reveal ---------- */
   .js .reveal { opacity: 0; transform: translateY(34px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--rd, 0s); }
@@ -277,6 +293,7 @@
     .skillgrid { grid-template-columns: 1fr; }
     .btn { padding: 14px 20px; font-size: 12px; }
     .contact { padding: 110px 0 100px; }
+    .sound { right: 14px; bottom: 14px; padding: 10px 14px 10px 12px; font-size: 10.5px; letter-spacing: .14em; }
     .stat { padding: 28px 8px; } .stat .n { font-size: clamp(21px, 6.4vw, 30px); } .stat .l { font-size: 10.5px; letter-spacing: .12em; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -568,8 +585,14 @@
   <div class="wrap">
     <span>© 2026 Joseph Tobi Olorunmeyan</span>
     <span class="h">CodeX_R</span>
+    <span class="credit">Music: "The Pyre" by Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), shortened. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons BY 4.0</a>.</span>
   </div>
 </footer>
+
+<button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Background music">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="t" id="soundText">Play music</span>
+</button>
 
 <script>
 (function () {
@@ -641,6 +664,70 @@
   // marquee needs its content twice to loop without a gap
   var track = document.getElementById('track');
   if (track) track.innerHTML += track.innerHTML;
+
+  // background music: silent until the visitor presses the button.
+  // It is louder at the top and at the end of the page, softer over the work.
+  var soundBtn = document.getElementById('sound');
+  if (soundBtn && window.Audio) {
+    var soundText = document.getElementById('soundText');
+    var audio = null, actx = null, gain = null, playing = false, vol = 0, goal = 0, fader = null;
+    function level() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, (window.scrollY || 0) / max)) : 0;
+      return 0.3 + 0.3 * (Math.cos(2 * Math.PI * p) + 1) / 2;
+    }
+    function applyVol() {
+      if (gain) gain.gain.setTargetAtTime(vol, actx.currentTime, 0.03);
+      else { try { audio.volume = vol; } catch (e) {} }
+    }
+    function fade() {
+      var gap = goal - vol;
+      if (Math.abs(gap) < 0.004) {
+        vol = goal; applyVol();
+        clearInterval(fader); fader = null;
+        if (!playing && audio) audio.pause();
+        return;
+      }
+      vol += gap * 0.07; applyVol();
+    }
+    function fadeTo(v) { goal = v; if (!fader) fader = setInterval(fade, 40); }
+    function show(on) {
+      playing = on;
+      soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      soundText.textContent = on ? 'Music on' : 'Play music';
+    }
+    function startMusic() {
+      if (!audio) {
+        audio = new Audio('assets/audio/the-pyre.mp3');
+        audio.loop = true;
+        // Web Audio lets phones fade the volume too; it needs a real web address
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC && /^https?:$/.test(location.protocol)) {
+          try {
+            actx = new AC();
+            gain = actx.createGain();
+            gain.gain.value = 0;
+            actx.createMediaElementSource(audio).connect(gain);
+            gain.connect(actx.destination);
+          } catch (e) { actx = null; gain = null; }
+        }
+        if (!gain) audio.volume = 0;
+      }
+      if (actx && actx.state === 'suspended') actx.resume();
+      show(true);
+      var started = audio.play();
+      if (started && started.catch) started.catch(function () { show(false); });
+      fadeTo(level());
+    }
+    function stopMusic() { show(false); fadeTo(0); }
+    soundBtn.addEventListener('click', function () { if (playing) stopMusic(); else startMusic(); });
+    window.addEventListener('scroll', function () { if (playing) fadeTo(level()); }, { passive: true });
+    document.addEventListener('visibilitychange', function () {
+      if (!audio || !playing) return;
+      if (document.hidden) audio.pause();
+      else { var again = audio.play(); if (again && again.catch) again.catch(function () { show(false); }); }
+    });
+  }
 
   // count up the numbers
   function countUp(node) {
